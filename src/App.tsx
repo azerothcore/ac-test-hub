@@ -107,7 +107,7 @@ function Hub({ snapshot, sample }: { snapshot: Snapshot; sample: boolean }) {
       </main>
 
       <footer className="colophon">
-        Data from the GitHub API, refreshed every 30 minutes.
+        Data from the GitHub API, refreshed several times a day.
       </footer>
     </div>
   );

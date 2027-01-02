@@ -29,7 +29,7 @@ async function fetchJson(url: string): Promise<Snapshot | null> {
 }
 
 /**
- * Loads data.json, written every 30 minutes by the snapshot workflow. During
+ * Loads data.json, written several times a day by the snapshot workflow. During
  * development (or a preview build) it falls back on the made-up sample.
  */
 export function useSnapshot(): SnapshotState {

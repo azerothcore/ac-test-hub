@@ -1,9 +1,10 @@
 name: Snapshot and deploy
 
-# Rebuilds the site with fresh data every 30 minutes, and on every push to main.
+# Rebuilds the site with fresh data on a schedule, and on every push to main.
 on:
   schedule:
-    # UTC, off the top of the hour when GitHub is busiest. Only PRs that
+    # UTC, off the top of the hour when GitHub is busiest. Asked every 30
+    # minutes, but GitHub delays or drops many scheduled runs. Only PRs that
     # changed since the last snapshot are fetched again.
     - cron: '7,37 * * * *'
     # Once a day, fetch everything again, so labels added to linked issues

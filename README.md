@@ -16,7 +16,7 @@ The queue can be filtered by the part of the game a PR touches (class, instance,
 ## How it works
 
 ```
-GitHub Actions, every 30 minutes
+GitHub Actions, several times a day
   npm run snapshot ── GitHub API ──> public/data.json ──> npm run build ──> GitHub Pages
         │             (open PRs, then files, comments and linked issues of each one)
         └── previous data.json from the site: PRs that did not change are not fetched again
@@ -75,7 +75,7 @@ Other commands: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
 
 1. Push this repository to GitHub.
 2. In **Settings > Pages**, set the source to **GitHub Actions**.
-3. Run the **Snapshot and deploy** workflow once from the Actions tab. After that it runs every 30 minutes, with a full refresh once a day, and on every push to `main`. Run it by hand with **full refresh** ticked to fetch everything again.
+3. Run the **Snapshot and deploy** workflow once from the Actions tab. After that it is scheduled every 30 minutes, with a full refresh once a day, and it also runs on every push to `main`. GitHub delays or skips many scheduled runs, so expect a few updates a day. Run it by hand with **full refresh** ticked to fetch everything again.
 
 The site uses relative paths, so it works under any `https://<user>.github.io/<repo>/` address. In a public repository, GitHub [disables scheduled workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows) after 60 days without activity; re-enable it from the Actions tab if that happens.
 
